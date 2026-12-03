@@ -21,7 +21,7 @@ export default function Contact() {
               I am a final-year Computer Science student specializing in AI/ML. What I enjoy most is understanding why something should exist, then building it properly, from user research and interaction design to the model or the app itself.
             </p>
             <p>
-              I am open to roles in AI/ML engineering, product, and AI product. [ISI: kalimat tentang apa yang lagi lu cari, kapan available.]
+              I am currently open to roles in AI/ML engineering, product, and AI product.
             </p>
           </div>
         </div>

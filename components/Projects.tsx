@@ -25,6 +25,7 @@ const productProjects = [
     description:
       'An AR app that makes ultrasonic sensor sound waves visible, built to help children learn robotics. As Tech Lead and iOS Engineer, I split the work into tasks for the tech team and kept development on schedule. I also built the app with ARKit, RealityKit, Vision, and SwiftUI, using 3D assets created in Reality Composer Pro.',
     placeholder: 'Add SonAR in-app screenshot',
+    image: '/Assets/Screenshot%202026-09-10%20at%2023.41.39.png',
   },
   {
     metric: '20/24',
@@ -34,6 +35,7 @@ const productProjects = [
     description:
       'A padel training app that tracks users’ body movement and evaluates their form. As Product Manager and Designer, I researched 20+ target users, then turned those findings into user stories, user flows, and an information architecture that shaped the app’s UI/UX.',
     placeholder: 'Add 2-3 Figma frames',
+    image: '/Assets/image copy.png',
   },
   {
     metric: '90%',
@@ -43,6 +45,12 @@ const productProjects = [
     description:
       'A camera-based AR game for iOS that earned 90% positive feedback from fellow learners at Apple Developer Academy @BINUS. I researched what our fellow learners wanted from an AR game, designed the UI around those findings, and built the app with ARKit and RealityKit.',
     placeholder: 'Add gameplay screenshot',
+    image: [
+      '/Assets/WhatsApp Image 2026-09-09 at 22.58.04 (1).jpeg',
+      '/Assets/WhatsApp Image 2026-09-09 at 22.58.04 (2).jpeg',
+      '/Assets/WhatsApp Image 2026-09-09 at 22.58.04.jpeg',
+      '/Assets/WhatsApp Image 2026-09-09 at 22.58.18.jpeg'
+    ],
   },
 ];
 
@@ -52,14 +60,14 @@ const technicalProjects = [
     tag: 'Course Project · Machine Learning & Research Methodology',
     description:
       'A binary classification model using several ML and DL architectures on patient symptoms and health metrics. I deliberately prioritized minimal false negatives, because in a medical setting missing a sick patient is the more costly error. The end model uses CatBoost with only 9 false-positives and 1 false-negatives out of 14000 entries.',
-    placeholder: 'Add model evaluation chart',
+    // placeholder: 'Add model evaluation chart',
   },
   {
     name: 'Breast Cancer Image Classification',
     tag: 'Course Project · Deep Learning & Computer Vision',
     description:
       'Transfer learning with MobileNetV2 in PyTorch for early diagnostic support, reaching 98% accuracy. I prioritized minimal false negatives over raw accuracy, for the same medical-context reason as my Stroke Risk Prediction model.',
-    placeholder: 'Add confusion matrix',
+    // placeholder: 'Add confusion matrix',
   },
   {
     name: 'Soil Organic Content Prediction',
@@ -173,7 +181,7 @@ export default function Projects() {
             </div>
           </article>
 
-          <article className="grid gap-4 py-6 sm:grid-cols-[1fr_0.85fr] sm:items-center sm:gap-8">
+          <article className="grid gap-4 py-6 sm:items-center">
             <div>
               <p className="text-[15px] font-bold uppercase tracking-wide text-blue-700">Decision 3</p>
               <h3 className="mt-1 text-xl font-bold text-slate-900">When in doubt, ring early</h3>
@@ -181,19 +189,11 @@ export default function Projects() {
                 A manual calculation has a known weakness: trains do not move at a constant speed. If we assumed a slow train and it ran fast, an alarm meant for 2 minutes before arrival could ring at 1 minute. So I used an upper-bound average speed on purpose. A rider who wakes up a little early loses a minute. A rider who wakes up late misses their stop and is late for work. <strong>Those two mistakes do not cost the same, so I designed for the cheaper one.</strong>
               </p>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-white p-4">
-              <div className="relative flex items-center justify-between px-1 py-3 text-center text-[15px] font-semibold text-slate-600">
-                <span className="absolute left-3 right-3 top-1/2 h-px bg-slate-300" />
-                <span className="relative z-10 flex flex-col items-center gap-2 bg-white px-1"><i className="h-4 w-1 rounded bg-slate-900" />Wrong early estimate</span>
-                <span className="relative z-10 flex flex-col items-center gap-2 bg-white px-1 text-blue-700"><i className="h-4 w-1 rounded bg-blue-600" />Alarm rings</span>
-                <span className="relative z-10 flex flex-col items-center gap-2 bg-white px-1 text-orange-700"><i className="h-4 w-1 rounded bg-orange-600" />Stop reached</span>
-              </div>
-            </div>
           </article>
         </div>
 
         <h2 className="mt-8 max-w-3xl text-3xl font-bold leading-snug tracking-tight text-slate-950 sm:text-4xl">
-          Missing your station costs more than waking up too early, so I designed for the cheaper one.
+          Missing your station costs more than waking up too early, I designed for the cheaper one.
         </h2>
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -232,11 +232,11 @@ export default function Projects() {
       </section>
 
       <section id="products" className="scroll-mt-24">
-        <p className="mb-2 text-base font-bold uppercase tracking-[0.16em] text-blue-700">
+        <p className="mb-3 text-base font-bold uppercase tracking-[0.16em] text-blue-700">
           Other product work in Apple Developer Academy
         </p>
         <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl">Apps I built in Apple Developer Academy</h2>
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {productProjects.map((project) => (
             <article key={project.name} className="flex flex-col rounded-lg border border-slate-200 bg-white p-4">
               <p className="text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">{project.metric}</p>
@@ -244,7 +244,34 @@ export default function Projects() {
               <h3 className="mt-4 text-xl font-bold text-slate-900">{project.name}</h3>
               <p className="mt-1 text-[15px] font-medium text-slate-500">{project.role}</p>
               <p className="mt-3 flex-1 text-[17px] leading-[1.6] text-slate-600">{project.description}</p>
-              <ImagePlaceholder label={project.placeholder} className="mt-4 min-h-20" />
+              {Array.isArray(project.image) ? (
+                <div className="mt-4 grid grid-cols-4 gap-1">
+                  {project.image.map((src, index) => (
+                    <div
+                      key={src}
+                      className="relative aspect-[1206/2622] overflow-hidden rounded-md bg-slate-100"
+                    >
+                      <Image
+                        src={src}
+                        alt={`${project.name} screenshot ${index + 1}`}
+                        fill
+                        sizes="(max-width: 640px) 25vw, 8vw"
+                        className="object-contain"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : project.image ? (
+                <Image
+                  src={project.image}
+                  alt={`${project.name} in-app screenshot`}
+                  width={1572}
+                  height={854}
+                  className="mt-4 h-auto max-h-56 w-full rounded-md object-contain"
+                />
+              ) : (
+                <ImagePlaceholder label={project.placeholder} className="mt-4 min-h-20" />
+              )}
             </article>
           ))}
         </div>
@@ -266,9 +293,9 @@ export default function Projects() {
                 {project.tag}
               </span>
               <p className="mt-2 text-[17px] leading-[1.6] text-slate-600">{project.description}</p>
-              {project.placeholder && (
+              {/* {project.placeholder && (
                 <ImagePlaceholder label={project.placeholder} className="mt-3 min-h-14" />
-              )}
+              )} */}
             </article>
           ))}
         </div>
